@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para o Meu Amor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="universe">
+        <div class="center-block">
+            <h1 class="center-text">TE AMO</h1>
+            <button class="letter-btn" onclick="openLetter()">Carta Aberta For You 🤍</button>
+        </div>
+
+        <button class="moment-btn btn-1" onclick="openModal('foto1.jpg', 'O começo de tudo. Aquele dia que eu percebi que não conseguiria mais viver sem o seu sorriso.')">O começo</button>
+        <button class="moment-btn btn-2" onclick="openModal('foto2.jpg', 'A melhor coisa de todo esse mundo, eu me perco no seu beijo, eu te amo.')">Seu Beijinho</button>
+        <button class="moment-btn btn-3" onclick="openModal('foto3.jpg', 'Eu amo o seu cabelo, a pupila dos seus olhos, a forma como voce me olha, sou apaixonado no seu sorriso e em voce.')">Detalhes</button>
+        <button class="moment-btn btn-4" onclick="openModal('foto4.jpg', 'Minha foto favorita sua. Você distraída, sendo a pessoa mais linda desse mundo inteirinho.')">Gatona</button>
+        <button class="moment-btn btn-5" onclick="openModal('foto5.jpg', ' Você foi a melhor coisa que me aconteceu, nunca esqueça o quanto eu te amo, e sempre amarei <3')">Meu amor por vc</button>
+        <button class="moment-btn btn-6" onclick="openModal('foto6.jpg', 'Obrigado por ser meu porto seguro, minha melhor amiga e o amor da minha vida.')">Meu Porto Seguro</button>
+    </div>
+
+    <div class="modal" id="photoModal" onclick="closeModal(event)">
+        <div class="polaroid" onclick="event.stopPropagation()">
+            <button class="close-btn" onclick="closeModal(event, true)">X</button>
+            <img id="polaroidImg" src="" alt="Nossa Foto">
+            <div class="polaroid-text" id="polaroidText">Texto da foto aqui...</div>
+        </div>
+    </div>
+
+    <div class="modal" id="letterModal" onclick="closeLetter(event)">
+        <div class="letter-container" onclick="event.stopPropagation()">
+            <button class="close-btn" onclick="closeLetter(event, true)">X</button>
+            <h2>Minha Carta Aberta Para Você 📜</h2>
+            <div class="letter-content">
+                <p>Meu amor, eu queria começar dizendo o quanto você transforma a minha vida todos os dias. Desde que você chegou, o mundo ganhou mais cor, os meus dias ficaram mais leves e o meu sorriso passou a ter um motivo fixo: você. Não existem palavras exatas no dicionário que consigam expressar a imensidão do que sinto por você, mas eu passo o resto da minha vida tentando demonstrar.</p>
+                
+                <p>Eu amo os nossos momentos juntos, amo a forma como você ri das minhas piadas bobas, amo o seu abraço que parece o único lugar 100% seguro desse planeta. Olhar para trás e ver tudo o que já construímos até aqui me dá uma certeza absurda de que o nosso "para sempre" está só começando.</p>
+                
+                <p>Escrevo isso porque quero que você guarde no fundo do seu coração: você é a minha escolha diária, o meu porto seguro, a minha melhor amiga e o grande amor da minha vida. Obrigado por ser exatamente quem você é, por me apoiar, por evoluir comigo e por me deixar te amar cada dia mais.</p>
+                
+                <p>Sei que a vida tem seus desafios, mas segurando a sua mão eu sinto que posso enfrentar qualquer tempestade. Você é o meu sol nos dias nublados. Prometo cuidar de você, te respeitar, te fazer sorrir quando o dia for difícil e celebrar cada uma das suas vitórias como se fossem minhas.</p>
+                
+                <p>Pode passar o tempo que for, o meu amor por você só cresce, se renova e se fortalece. Você é o meu início, meio e fim. Te amo além das estrelas, além do infinito e de qualquer dimensão possível. Obrigado por existir e por me escolher também. ❤️</p>
+                </div>
+        </div>
+    </div>
+
+    <script>
+        const photoModal = document.getElementById('photoModal');
+        const letterModal = document.getElementById('letterModal');
+        const polaroidImg = document.getElementById('polaroidImg');
+        const polaroidText = document.getElementById('polaroidText');
+
+        function openModal(imgSrc, text) {
+            polaroidImg.src = imgSrc; 
+            polaroidText.innerText = text;
+            photoModal.classList.add('active');
+        }
+        function closeModal(event, force = false) {
+            if (force || event.target === photoModal) {
+                photoModal.classList.remove('active');
+            }
+        }
+
+        function openLetter() {
+            letterModal.classList.add('active');
+        }
+        function closeLetter(event, force = false) {
+            if (force || event.target === letterModal) {
+                letterModal.classList.remove('active');
+            }
+        }
+    </script>
+
+</body>
+</html>
